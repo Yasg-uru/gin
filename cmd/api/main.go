@@ -5,6 +5,7 @@ import (
 	"errors"
 	"gin-learning-api/internal/config"
 	"gin-learning-api/internal/database"
+	"gin-learning-api/internal/domain"
 	"gin-learning-api/internal/handler"
 	"gin-learning-api/internal/repository"
 	"gin-learning-api/internal/routes"
@@ -44,6 +45,9 @@ func run() error {
 		return err
 	}
 	defer sqlDB.Close()
+	if err := db.AutoMigrate(&domain.User{}); err != nil {
+		return err
+	}
 	userRepo := repository.NewUserRepository(db)
 	userService := service.NewUserService(userRepo)
 	userHandler := handler.NewUserHandler(userService)
