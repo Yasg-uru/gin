@@ -1,6 +1,8 @@
-package config 
+package config
+
 import (
 	"fmt"
+	"gin-learning-api/internal/config"
 	"os"
 )
 
