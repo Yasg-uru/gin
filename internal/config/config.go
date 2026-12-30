@@ -1,4 +1,10 @@
 package config 
+import (
+	"fmt"
+	"os"
+)
+
+
 type Config struct {
 	Env string 
 	Port string 
