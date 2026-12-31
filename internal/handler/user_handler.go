@@ -22,7 +22,7 @@ func NewUserHandler(s *service.UserService) *UserHandler {
 
 type userRequest struct {
 	Name  string `json:"name" binding:"required,min=2,max=100"`
-	Email string `json:"email" binding:"required,email, max=255"`
+	Email string `json:"email" binding:"required,email,max=255"`
 }
 
 func (h *UserHandler) CreateUser(c *gin.Context) {

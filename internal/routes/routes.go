@@ -11,7 +11,7 @@ import (
 
 func Register(db *gorm.DB, userHandler *handler.UserHandler, logger *slog.Logger) *gin.Engine {
 	router := gin.New()
-	router.Use(middleware.RequestLogger(logger))
+	router.Use(gin.Recovery(), middleware.RequestLogger(logger))
 	api := router.Group("/api/v1")
 	{
 		api.POST("/users", userHandler.CreateUser)
